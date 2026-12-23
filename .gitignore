@@ -1,0 +1,9 @@
+*.dll
+*.exe
+*.olean
+*.log
+*.set
+__pycache__/
+selection-17/lower/tests/
+selection-17/lower/six.gz
+selection-17/lower/trial-*.gz

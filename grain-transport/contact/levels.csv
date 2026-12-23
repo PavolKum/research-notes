@@ -1,0 +1,14 @@
+set,ratio_or_mps
+outer,0.55
+outer,0.88
+outer,1.12
+outer,1.5
+band,0.94
+band,1.0
+band,1.06
+control,-1.5
+control,0.0
+fixed_mps,-0.008
+fixed_mps,0.002
+fixed_mps,0.008
+fixed_mps,0.02
