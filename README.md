@@ -2,7 +2,7 @@
 
 **Reading with an AI agent?** Start with the [agent README](README-AGENTS.md). It maps each claim to the evidence, commands and failure conditions.
 
-[Complete verification package](https://github.com/PavolKum/research-notes/releases/tag/review-2026-12-24) · [What was checked](VERIFICATION.md) · [Prior work](PRIORITY.md)
+[Complete verification package](https://github.com/PavolKum/research-notes/releases/tag/v1.0.0) · [What was checked](VERIFICATION.md) · [Prior work](PRIORITY.md)
 
 ---
 
@@ -36,4 +36,8 @@ In **72 of 96** controlled uphill paths, a grain rose more than 5 mm. It stayed 
 
 ---
 
-**Review edition · December 2026.** The studies were developed with assistance from GPT, Claude and Gemini. These are internal checks on shared inputs. External review and historical priority are still open.
+**December 2026 · Open for independent review.** These studies share inputs across implementations. Historical priority remains unconfirmed.
+
+Code and proofs were produced and checked by AI systems. Directed by Pavol Kumorovitz.
+
+[MIT license for original code and documentation](LICENSE) · [CC BY 4.0 for original data and figures](NOTICE.md)

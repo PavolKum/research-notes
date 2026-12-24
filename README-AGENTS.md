@@ -4,7 +4,7 @@ This is the technical entry point for reproducing, challenging or extending the 
 
 ## 1. Obtain the evidence
 
-Use the [versioned review release](https://github.com/PavolKum/research-notes/releases/tag/review-2026-12-24). Download **research-notes-full.zip** and its detached SHA-256. GitHub's automatic source archives omit `selection-17/lower/six.gz`, the 118,908,727-byte lower-bound certificate. The full ZIP includes it. A checkout can instead use the separate release attachment `six.gz` in that directory.
+Use the [versioned release](https://github.com/PavolKum/research-notes/releases/tag/v1.0.0). Download **research-notes-full.zip** and its detached SHA-256. GitHub's automatic source archives omit `selection-17/lower/six.gz`, the 118,908,727-byte lower-bound certificate. The full ZIP includes it. A checkout can instead use the separate release attachment `six.gz` in that directory.
 
 Verify the archive before extraction. In PowerShell 7 from the download directory, use
 
@@ -40,7 +40,29 @@ These are initial checks only. They skip both exhaustive geometry runs, the Lean
 
 ## 3. Reproduction environment
 
-Tested on Windows 11 with PowerShell 7, Python 3.14, GCC 15.2 through MSYS2 MinGW, .NET SDK 8.0.428 with runtime 8.0.34 and Lean 4.24.0. The optional second selection checker also needs zlib. The repository does not ship compilers or install dependencies. Python programs use the standard library. The case-26 search uses Windows resource counters. Other operating systems and lower-memory hardware have not been qualified.
+| Verified | Environment | Coverage |
+|---|---|---|
+| 23–24 December 2026 | Windows 11, PowerShell 7, Python 3.14, GCC 15.2 via MSYS2, .NET SDK 8.0.428, runtime 8.0.34, Lean 4.24.0 | All three studies |
+| 24 December 2026 | Debian 12, Python 3.11.2, GCC 12.5.0, system zlib | Fresh offline clone, coordinate check, graph and controls, cup replay and C++ selection exclusions |
+
+The optional C++ selection checker needs zlib. The repository does not ship compilers or install dependencies. Python programs use the standard library. The case-26 search uses Windows resource counters. Do not assume that the full geometry or Lean toolchain was tested on Linux.
+
+### Short reproducibility path
+
+With Git, Python 3.10+ and a C++20 compiler on PATH, run the following in a fresh directory. On Debian the corresponding packages are git, python3 and g++. No release asset is needed for these initial checks.
+
+```sh
+set -e
+git clone --branch v1.0.0 --depth 1 https://github.com/PavolKum/research-notes.git
+cd research-notes
+python3 -I -B g12/convention.py
+python3 -I -B selection-17/lean/independent/check.py
+python3 -I -B selection-17/lean/independent/controls.py
+python3 -I -B grain-transport/observations/check.py
+python3 -I -B grain-transport/replay.py
+```
+
+In the offline Debian test, the local clone, integrity check with the separately supplied certificate and these short checks took 14 seconds. Including the C++ exclusion replay took 47 seconds total. These observations exclude tool installation and internet download time. Expect 2,442 reachable strategy nodes and 72 uphill paths above 5 mm with no detachment.
 
 * **Geometry.** Allow roughly half an hour or more for both single-core searches. Compare the 34 case-26 ranges and 79 case-27 units with [the verification record](VERIFICATION.md). The wrappers can reuse output in the working directory. Reusing an output is a readback, not a fresh run. Any slower-machine subdivision needs exact endpoint reconciliation.
 * **Selection.** The proof graph is regenerated and checked against its Lean terms. The [C# verifier](selection-17/lower/verify.cs) and [C++ reader](selection-17/lower/second.cpp) use the same [proof format](selection-17/lower/FORMAT.md). They have shared mathematical assumptions. Read [the reduction rules](selection-17/lower/METHOD.md). Neither reader is verified by Lean. The generating program is included for independent regeneration.
@@ -50,4 +72,4 @@ Tested on Windows 11 with PowerShell 7, Python 3.14, GCC 15.2 through MSYS2 MinG
 
 Record the release tag or commit, operating system, tool versions, exact commands, timeouts, output digests and controls. For a discrepancy, retain the smallest failing example and both expected and observed results. Distinguish an input mismatch, implementation error, mathematical counterexample and exhausted resources. The [priority review](PRIORITY.md) gives the reference set and open attribution questions.
 
-Do not treat these as a global packing bound, a solution to median selection, or a recommendation about an actual drinking vessel. Keep private recordings outside the repository. This edition has no grant of reuse rights beyond applicable terms. Public release and licensing require separate decisions.
+Do not treat these as a global packing bound, a solution to median selection, or a recommendation about an actual drinking vessel. Keep private recordings outside the repository. See [licensing and attribution](NOTICE.md).
