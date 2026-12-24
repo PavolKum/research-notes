@@ -1,6 +1,10 @@
 # Sources and priority
 
-Literature check dated 23 December 2026. A claim can be a consequence of earlier work even when its numerical value is absent from a table. These notes separate what a source states from what we derive.
+Literature checks dated 23–24 December 2026. A claim can be a consequence of earlier work even when its numerical value is absent from a table. These notes separate what a source states from what we derive.
+
+## Sums of distinct 5-smooth integers
+
+[The source review](smooth-sums/PRIORITY.md) distinguishes the exact 4/3 list from prior results. [Hou et al.](https://github.com/antoshashakov/Principia-Math-Solutions/tree/933af0bf8acc32e5be785319e9864e6dc5b24cea/erdos123) give eventual existence. [Dominik M. B.](https://doi.org/10.5281/zenodo.25162011) gives the universal 16/9 bound and an earlier doubling argument. No priority claim is made for this classification.
 
 ## Selection
 

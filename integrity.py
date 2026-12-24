@@ -1,4 +1,4 @@
-"""Verify files in the complete local distribution before replaying either note."""
+"""Verify files in the complete local distribution before replaying the studies."""
 import hashlib
 from pathlib import Path
 root=Path(__file__).resolve().parent
@@ -15,6 +15,6 @@ for line in (root/'SHA256SUMS').read_text('ascii').splitlines():
             h.update(block)
     if h.hexdigest()!=digest:
         raise ValueError(f'File mismatch: {name}')
-if not {'selection-17/lower/six.gz','g12/case26/replay.cpp','g12/case27/replay.cpp'}<=seen:
+if not {'smooth-sums/Result.lean','smooth-sums/exceptions.txt','smooth-sums/four-thirds.pdf','selection-17/lower/six.gz','g12/case26/replay.cpp','g12/case27/replay.cpp'}<=seen:
     raise ValueError('Incomplete manifest')
 print('PASS',len(seen),'payload files')

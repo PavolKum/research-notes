@@ -1,8 +1,18 @@
-![Research notes. Three studies with checks you can run.](figures/cover.png)
+![Research notes. Four studies with checks you can run.](figures/cover.png)
 
 **Reading with an AI agent?** Start with the [agent README](README-AGENTS.md). It maps each claim to the evidence, commands and failure conditions.
 
-[Complete verification package](https://github.com/PavolKum/research-notes/releases/tag/v1.0.0) · [What was checked](VERIFICATION.md) · [Prior work](PRIORITY.md)
+[Complete archive of the first three studies](https://github.com/PavolKum/research-notes/releases/tag/v1.0.0) · [What was checked](VERIFICATION.md) · [Prior work](PRIORITY.md)
+
+---
+
+[![The last exception is 85,211. Nine exceptions above 50,000, then none after 85,211.](figures/smooth-sums.png)](smooth-sums/README.md)
+
+Build a number by adding different integers made from the prime factors 2, 3 and 5. The largest term can be at most a third bigger than the smallest. How far do you have to go before every number works?
+
+**85,211 fails. 85,212 works** with just 41,472 + 43,740. Every larger integer has a sum of its own. Lean checks the entire list of 1,547 exceptions and the proof that it ends there.
+
+[Read the paper](smooth-sums/four-thirds.pdf) · [See the proof](smooth-sums/PROOF.md) · [Check it in Lean](smooth-sums/VERIFY.md) · [Prior work](smooth-sums/PRIORITY.md)
 
 ---
 
@@ -36,7 +46,7 @@ In **72 of 96** controlled uphill paths, a grain rose more than 5 mm. It stayed 
 
 ---
 
-**December 2026 · Open for independent review.** These studies share inputs across implementations. Historical priority remains unconfirmed.
+**December 2026 · Open for independent review.** The studies include executable checks and state their assumptions. Historical priority remains unconfirmed.
 
 Code and proofs were produced and checked by AI systems. Directed by Pavol Kumorovitz.
 

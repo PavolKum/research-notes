@@ -1,6 +1,10 @@
 # Verification record
 
-Local runs on 23 December 2026. All numbers are for these artifacts. Times are examples on a single Windows workstation. Assertions must remain enabled in the discrete-geometry checks.
+Local runs on 23–24 December 2026. All numbers are for these artifacts. Times are examples on a single Windows workstation. Assertions must remain enabled in the discrete-geometry checks.
+
+## Sums of distinct 5-smooth integers
+
+Lean 4.24.0 checked [E43.result](smooth-sums/Result.lean), the exact positive-integer classification, distinctness and length of the list, and its maximum. The cutoff is sharp. The standard axioms are propext, Classical.choice and Quot.sound. Clean Windows and offline Debian builds both rejected all six negative controls. [Replay instructions](smooth-sums/VERIFY.md) include a manual build order.
 
 ## Selection
 

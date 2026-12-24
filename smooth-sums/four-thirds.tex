@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=13pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{142735}
+\definecolor{sea}{HTML}{006862}
+\definecolor{slate}{HTML}{425967}
+\definecolor{wash}{HTML}{E8F4F1}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,
+ pdftitle={The last exception for sums of distinct 5-smooth integers at ratio 4/3},
+ pdfauthor={Pavol Kumorovitz},pdfsubject={A Lean 4 verification of the exact exception set}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+\pagestyle{empty}
+\makeatletter
+\def\@oddhead{\color{sea}\sffamily\small\bfseries RESEARCH NOTES\quad\textnormal{\color{slate}\sffamily / \quad Number theory}\hfil\textnormal{\sffamily\color{slate}24 December 2026}}
+\def\@oddfoot{\color{slate}\sffamily\small Distinct 5-smooth summands\hfil\thepage\quad/\quad4}
+\makeatother
+\newcommand{\heading}[2]{\par\vspace{6pt}{\large\bfseries\sffamily\color{sea}#1\quad #2}\par\nobreak}
+\newcommand{\topline}[1]{{\fontsize{23}{27}\selectfont\bfseries #1\par}\vspace{4pt}}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\W}{W}
+\linespread{1.045}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=20pt\hangafter=1\makebox[20pt][l]{\color{sea}\textbf{[#1]}}#2\par}
+\begin{document}
+\color{ink}
+\topline{The last exception for sums of distinct\\5-smooth integers at ratio 4/3}
+{\large Pavol Kumorovitz}\par
+{\small\color{slate}Code and proofs were produced and checked by AI systems. Directed by Pavol Kumorovitz.}
+\vspace{8pt}
+
+\lead{Abstract.}A positive integer is 5-smooth if its only possible prime factors are 2, 3 and 5. Which positive integers are sums of distinct 5-smooth terms when the largest term may be at most four thirds of the smallest? Exactly 1,547 integers fail this condition, the largest being 85,211. The proof combines a finite classification with an induction on overlapping intervals of subset sums. The accompanying Lean 4 development checks both parts, including the finite computations.
+
+\heading{1}{The cutoff}
+Put \(H=\{2^i3^j5^k:i,j,k\in\mathbb{Z}_{\geq 0}\}\). For every positive integer \(n\), define
+\[
+D(n)=\min\left\{ \frac{\max A}{\min A}:\ \varnothing\ne A\subseteq H\cap[1,n],
+\quad \sum_{a\in A}a=n\right\}.
+\]
+The binary expansion of \(n\) gives at least one such set. The minimum is over a finite family. A single term is allowed, and \(1\in H\).
+
+\begingroup\setlength{\fboxsep}{10pt}
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+\lead{Theorem 1.}The set \(E=\{n\geq 1:D(n)>4/3\}\) has cardinality \(1{,}547\) and maximum \(85{,}211\). Its complete list is \file{E43.ex} in \file{Shared.lean} and is reproduced in \file{exceptions.txt}.}}\endgroup
+
+Equality matters. For example, \(7=3+4\) attains the ratio \(4/3\). A strict upper bound would exclude 7. The first number after the last exception has a two-term representation
+\[
+85{,}212=41{,}472+43{,}740
+       =2^9 3^4+2^2 3^7 5.
+\]
+
+The last exceptions are far apart. The integers strictly between \(72{,}426\) and \(85{,}211\) all work. A long run of successes by itself gives no stopping rule. The induction below supplies one.
+
+\begin{center}
+\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Upper limit \(N\) & 100 & 1,000 & 10,000 & 50,000 & 85,211\\
+Exceptions through \(N\) & 22 & 284 & 1,232 & 1,538 & 1,547\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\heading{2}{Relation to earlier work}
+Erd\H{o}s [1, problem 21] asked about close summands. Hou, Shakov, Kudeba and Principia Harness [2, Theorem 1.2] show that every sufficiently large integer has such a representation even for a fixed ratio strictly between 1 and 2. In particular, finiteness of \(E\) follows from their theorem, which does not specify the last exception.
+
+Dominik M. B. [3] proved that the maximum of \(D(n)\) is \(16/9\), attained only at 137. The proof below adapts the doubling argument of [3] to a narrower interval. It uses a different starting set and two transitions that require just two odd terms. The question here is the precise exceptional set at the closed ratio \(4/3\).
+
+\newpage
+\topline{Doubling an interval of sums}
+For \(B>0\), write \(W(B)=H\cap[B,4B/3]\), and let \(S(B)\) be the set of subset sums of \(W(B)\), including zero. For positive \(m\), the condition \(D(m)\leq4/3\) holds exactly when \(m\in S(B)\) for some \(B\). For the forward direction take the smallest term as \(B\). In the reverse direction, all terms lie between \(B\) and \(4B/3\).
+
+\heading{3}{Two transitions}
+Throughout, inclusion of an interval in a subset-sum set refers to its integer points. Suppose that \(B,x,y\) are positive integers and that
+\begin{equation}
+ [x,y]\subseteq S(B),\qquad 2x+3B\leq y. \tag{1}
+\end{equation}
+
+\lead{Lemma 2.}If \(a<b<c\) are odd members of \(W(2B)\), then
+\[
+ [x',y']=[2x+a,\,2y+b+c]\subseteq S(2B).
+\]
+Moreover \(x'\leq y\) and \(2x'+3(2B)\leq y'\).
+
+\lead{Proof.}For a target \(m\) in the new interval, choose an odd-term subset of sum \(s\) from the table. The last column also records the two-term variant used in Lemma 3.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+Parity of \(m\)& Range & \(s\) with \(a,b,c\)& \(s\) with \(a,b\)\\
+\midrule
+Even & \(m\leq 2y\)& \(0\)& \(0\)\\
+Even & \(m>2y\)& \(b+c\)& \(a+b\)\\
+Odd & \(m\leq 2y+a\)& \(a\)& \(a\)\\
+Odd & \(m>2y+a\)& \(a+b+c\)& \(b\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+In each row \(m-s\) is even. For the first and third rows the inequalities \(2x\leq m-s\leq2y\) follow directly from the endpoints. For the other rows use
+\[
+ b+c\leq16B/3\leq 2(y-x).
+\]
+In the second row, \(m>2y\) gives the lower bound after subtracting \(b+c\). In the last row, \(m-a>2y\) gives it after subtracting the same pair. The upper bounds follow from \(m\leq2y+b+c\).
+
+Represent \((m-s)/2\) by (1), double its terms and restore the chosen subset. Doubling preserves distinctness and gives even elements of \(W(2B)\). None can coincide with a restored odd term. Because \(a\leq8B/3\), we have \(x'\leq y\). Finally,
+\[
+ y'-2x'=2(y-2x)+(b-a)+(c-a)\geq6B.\qquad\square
+\]
+
+\lead{Lemma 3.}If only two odd terms \(a<b\) in \(W(2B)\) are used, then
+\([2x+a,\,2y+b]\subseteq S(2B)\) and \(2x+a\leq y\).
+
+\lead{Proof.}Use the last column of the table. The second row uses \(a+b\leq2(y-x)\). In the last row \(m-b>2y-(b-a)\geq2x\) and \(m-b\leq2y\). The same doubling proves inclusion. The width condition for the following step must be checked separately. \(\square\)
+
+\newpage
+\topline{From one interval to infinity}
+\heading{4}{The starting interval}
+Let \(B_0=1{,}913{,}758\). The following 33 members of \(W(B_0)\) suffice. Integers in the display are written without thousands separators.
+\begin{center}
+\small\ttfamily
+\begin{tabular}{@{}rrrrrr@{}}
+1920000&1944000&1953125&1966080&1968300&1990656\\
+2000000&2025000&2048000&2073600&2097152&2099520\\
+2109375&2125764&2160000&2187000&2211840&2239488\\
+2250000&2278125&2304000&2332800&2343750&2359296\\
+2361960&2400000&2430000&2457600&2460375&2488320\\
+2500000&2519424&2531250&&&\\
+\end{tabular}
+\end{center}
+Their subset sums contain all \(30{,}493{,}211\) integers in
+\[
+ [21{,}321{,}295,\ 51{,}814{,}505].
+\]
+Section 6 gives the finite check. The endpoints satisfy (1). The next five rows follow by the indicated odd terms, using Lemma 3 on rows 2 and 3 and Lemma 2 elsewhere. In each row \(B_j=2^j B_0\).
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrl@{}}
+\toprule
+\(j\) & \(x_j\) & \(y_j\) & Selected odd terms for this step\\
+\midrule
+1 & 46,743,215 & 112,840,654 & 4,100,625 \quad 4,428,675 \quad 4,782,969\\
+2 & 101,458,045 & 235,446,933 & 7,971,615 \quad 9,765,625\\
+3 & 220,494,215 & 489,878,241 & 17,578,125 \quad 18,984,375\\
+4 & 472,629,055 & 1,050,833,982 & 31,640,625 \quad 34,171,875 \quad 36,905,625\\
+5 & 1,006,767,485 & 2,239,842,624 & 61,509,375 \quad 66,430,125 \quad 71,744,535\\
+\bottomrule
+\end{tabular*}
+\end{center}
+In particular \(y_j-2x_j-3B_j\) equals \(9{,}565{,}747\) at \(j=2\) and \(2{,}959{,}619\) at \(j=3\). Thus (1) survives both two-term steps.
+
+\heading{5}{A permanent supply of odd terms}
+For \(120{,}000{,}000\leq t\leq360{,}000{,}000\), take the first three entries at least \(t\) in the increasing list below.
+\begin{center}
+\small\ttfamily
+\begin{tabular}{@{}rrrr@{}}
+129140163&146484375&158203125&170859375\\
+184528125&199290375&215233605&244140625\\
+263671875&284765625&307546875&332150625\\
+358722675&387420489&439453125&474609375\\
+\end{tabular}
+\end{center}
+Every entry is odd and 5-smooth. If the list is \(u_1,\ldots,u_{16}\) and \(u_0=120{,}000{,}000\), then \(3u_{i+2}\leq4u_{i-1}\) for \(1\leq i\leq14\). Thus the chosen triple lies in \(W(t)\). For larger \(t\), divide by a power of three to enter this range and multiply the triple back by that same power.
+
+Now \(2B_5=122{,}480{,}512\). Lemma 2 therefore applies indefinitely. Each interval overlaps its predecessor and its right endpoint more than doubles. Every integer at least \(21{,}321{,}295\) is covered.
+
+\newpage
+\topline{Verifying the finite part}
+\heading{6}{Coverage and exclusion}
+For a list of distinct positive terms initialize \(T=1\). For each term \(v\) replace the old bitset with
+\[
+ T_{\rm new}=T_{\rm old}\ \mathbin{\mathrm{OR}}\ (T_{\rm old}\ll v).
+\]
+Here \(\ll v\) shifts bits to the left by \(v\) places. By induction bit \(m\) is set precisely when a subset of the processed terms sums to \(m\). The two operands encode omission and inclusion of the new term. The test on the 33 terms of Section 4 checks that the specified consecutive bits are all set.
+
+\lead{Positive cases.}The file \file{Upper.lean} contains 196 witness lists grouped into nine integer ranges covering \(1\) through \(21{,}321{,}295\). Each list lies within a single allowed window. Compute its subset sums before combining the bitsets of the different lists. This order matters, since terms from different windows may be incompatible. In each range the union covers every integer outside the proposed exception list.
+
+\lead{Negative cases.}Any summand of a putative representation of a listed number is at most \(85{,}211\). The file \file{Lower.lean} certifies that a pool of 301 numbers contains every eligible term up to this limit by checking that it contains 1 and is closed under multiplication by 2, 3 and 5 up to the limit. For each possible smallest term \(a\) form a list of pool members \(v\) satisfying \(a\leq v\) and \(3v\leq4a\). No proposed exception occurs among the subset sums of any such list. This rules out every possible minimum.
+
+The list is strictly increasing, has length 1,547 and ends at 85,211. Together with Section 5 these finite checks prove Theorem 1. \(\square\)
+
+\heading{7}{Formal verification}
+The accompanying source archive includes eight modules using Lean 4.24.0 and its standard library. The statement \file{E43.Fits} requires a nonempty list of distinct summands with the specified powers and sum. It checks \(3u\leq4v\) for every ordered pair of summands. The theorem \file{E43.result} proves the classification, size and maximum. The kernel checks the numerical certificates as well as the induction. The axiom report lists only \file{propext}, \file{Classical.choice} and \file{Quot.sound}.
+
+Run \file{python -B replay.py} with Lean 4.24.0 on the path. The Python script checks the exported list against the formal definition and rebuilds the proof in a fresh directory. The supplied \file{VERIFY.md} also gives a manual build order.
+
+\heading{}{References}
+{\small
+\refitem{1}{P. Erd\H{o}s. \href{https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/587}{Some of my favourite problems in various branches of combinatorics}. \emph{Le Matematiche} \textbf{47} (1992), no. 2, problem 21, p. 239.}
+\refitem{2}{E. Hou, A. Shakov, C. Kudeba and Principia Harness. \href{https://github.com/antoshashakov/Principia-Math-Solutions/tree/933af0bf8acc32e5be785319e9864e6dc5b24cea/erdos123}{Antichain subset sums in rank-three multiplicative semigroups}. Manuscript and Lean formalization, 2026, Theorem 1.2.}
+\refitem{3}{Dominik M. B. \href{https://doi.org/10.5281/zenodo.25162011}{The sharp ratio for sums of distinct 5-smooth integers}. Zenodo preprint, 13 December 2026, Theorem 1 and Lemmas 2--3. DOI 10.5281/zenodo.25162011.}
+}
+\end{document}
