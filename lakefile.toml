@@ -1,0 +1,10 @@
+name = "FourThirds"
+version = "1.0.0"
+defaultTargets = ["Solution"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Shared", "Statement", "Lower", "Upper", "Ray", "Start", "Tail", "Result", "Solution"]
+
+[[lean_lib]]
+name = "Challenge"

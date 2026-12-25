@@ -1,0 +1,89 @@
+version: "v0.4"
+project:
+  name: "The last exception for sums of distinct 5-smooth integers at ratio 4/3"
+  description: >-
+    A positive integer is 5-smooth if it is a product of nonnegative powers
+    of 2, 3 and 5. Consider nonempty sums of distinct 5-smooth integers in
+    which the largest term is at most four thirds of the smallest. Exactly
+    1,547 positive integers admit no such representation. The last is
+    85,211, so the sharp cutoff is 85,212. The proof verifies finite
+    subset-sum certificates and extends a covered interval by doubling
+    and adding odd terms. This is a fixed, non-strict ratio.
+  authors: ["Pavol Kumorovitz"]
+  responsible_maintainers: ["Pavol Kumorovitz"]
+  license: MIT
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11B13"]
+sources:
+  - title: "The last exception for sums of distinct 5-smooth integers at ratio 4/3"
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.25615086"
+    authors: ["Pavol Kumorovitz"]
+    relationship: formalizes
+    location: "Theorem 1, sections 3 to 7"
+    note: "The formal development and paper were developed together. This version ports the deposited proof."
+  - title: "The sharp ratio for sums of distinct 5-smooth integers"
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.25162011"
+    authors: ["Dominik M. B."]
+    relationship: adapts
+    location: "Theorem 1 and Lemmas 2 and 3"
+    note: "The proof adapts the doubling method. The earlier uniform bound is 16/9 with unique equality at 137. The present theorem classifies exceptions to the smaller bound 4/3."
+  - title: "Antichain subset sums in rank-three multiplicative semigroups"
+    type: paper
+    authors: ["Eric Hou", "Anton Shakov", "Christian Kudeba"]
+    id: "https://github.com/antoshashakov/Principia-Math-Solutions/tree/933af0bf8acc32e5be785319e9864e6dc5b24cea/erdos123"
+    relationship: background
+    location: "Theorem 1.2"
+    note: "The source also credits Principia Harness. It gives eventual existence, without the numerical cutoff used here. No dependency in the proof."
+  - title: "Some of my favourite problems in various branches of combinatorics"
+    type: paper
+    authors: ["Paul Erdős"]
+    id: "https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/587"
+    relationship: background
+    location: "Problem 21, page 239"
+    note: "Motivates the small-spread problem. The strict formulation differs."
+related_formalizations:
+  - id: "https://github.com/PavolKum/research-notes/tree/11feb5dd8dc3b8504352914b777c282fe84a30d0/smooth-sums"
+    relationship: builds-on
+    note: "Earlier Lean 4.24.0 version by the same project. All substantive proofs are included here and ported to Lean 4.37.1."
+  - id: "https://github.com/antoshashakov/Principia-Math-Solutions/tree/933af0bf8acc32e5be785319e9864e6dc5b24cea/erdos123"
+    relationship: other
+    note: "Related eventual result erdos123_dcomplete_real. No proof code imported."
+status:
+  scope: "Both directions of the closed 4/3 classification, the count, maximum exception and sharp cutoff."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: FourThirds.classification
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: FourThirds.cutoff
+      file: Solution.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: ["GPT (Codex)", "Claude Opus 5.5", "Claude Opus 5.6", "Claude Fable 5.2", "Gemini 4 Neon"]
+      tool_setup: "Agent-led mathematical exploration, alternative constructions, finite computations and prior work checks."
+    - method: agent
+      models: ["GPT (Codex)", "Claude Opus 5.5"]
+      tool_setup: "Generation and checking of proof code, finite certificates, statement and manuscript. The Lean kernel checks the Solution."
+    - method: agent
+      models: ["GPT (Codex)"]
+      tool_setup: "Port, independent challenge statement, build and submission packaging."
+  notes: >-
+    AI systems generated the mathematical arguments, code, prose and checks
+    under Pavol Kumorovitz's direction. This is not a claim of manual
+    proof construction. The two sorry placeholders occur only in the
+    independent Challenge and are excluded from the Solution counts.
+fidelity:
+  divergences: >-
+    The challenge quantifies over an exception list. An iff fixes its
+    positive membership, and the bounds exclude zero. The order of the
+    list is immaterial. The Solution supplies the explicit E43.ex witness.
+review:
+  status: agent-reviewed
+  notes: "Automated mathematical review and independent computational checks. No external human peer review or priority claim."
