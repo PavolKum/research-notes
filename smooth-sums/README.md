@@ -1,6 +1,6 @@
 # Sums of distinct 5-smooth integers at ratio 4/3
 
-[Published 4/3 preprint](https://doi.org/10.5281/zenodo.25615086) · [Smooth Sums proof collection](https://github.com/PavolKum/smooth-sums/tree/v1.0.0) · [Proof ZIP and checksum](https://github.com/PavolKum/research-notes/releases/tag/v1.2.0)
+[Published 4/3 preprint](https://doi.org/10.5281/zenodo.25615086) · [Smooth Sums proof collection](https://github.com/PavolKum/smooth-sums/tree/v1.1.0) · [7/6 proof ZIP and checksum](https://github.com/PavolKum/research-notes/releases/tag/v1.3.0)
 
 **Every integer from 85,212 onward is a sum of distinct 5-smooth integers whose largest term is at most four thirds of the smallest.** Exactly **1,547** positive integers fail this condition. The last is **85,211**.
 
@@ -14,9 +14,9 @@ The very next integer works with two terms.
 
 ## Beyond 4/3
 
-The [5/4 theorem](https://github.com/PavolKum/smooth-sums/blob/v1.0.0/five-four/lean/Final54.lean) classifies all 72,206 positive exceptions and proves the largest is 4,820,631. At 7/6, [one threshold proof](https://github.com/PavolKum/smooth-sums/blob/v1.0.0/six/lean/First7.lean) shows that 11,880,262,287 first becomes possible at an inclusive ratio of 2,560/2,187. For that number, the graph in Explore.html lets you switch equality on and off.
+The [5/4 theorem](https://github.com/PavolKum/smooth-sums/blob/v1.1.0/five-four/lean/Final54.lean) classifies all 72,206 positive exceptions and proves the largest is 4,820,631. The [7/6 theorem](https://github.com/PavolKum/smooth-sums/blob/v1.1.0/seven-six/ReplayResult.lean) proves 11,880,262,287 is the last gap under both conventions. Every larger total works. The full exception count at 7/6 is outside this proof.
 
-The [verification guide](https://github.com/PavolKum/smooth-sums/blob/v1.0.0/README-AGENTS.md) distinguishes individual failures from conditional last-gap theorems. The 4/3 paper and the local replay below remain specific to 4/3.
+The [verification guide](https://github.com/PavolKum/smooth-sums/blob/v1.1.0/seven-six/README.md) explains how the proof covers all larger totals and proves the exact interval of equivalent rational bounds. The 4/3 paper and the local replay below remain specific to 4/3.
 
 ## The rules
 

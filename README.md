@@ -16,9 +16,9 @@ Build a number by adding different integers made from the prime factors 2, 3 and
 
 Tighten the ratio from **4/3 to 5/4** and the last gap moves to **4,820,631**. Lean 4 proves the complete list of 72,206 exceptions at 5/4 too. This fixed-ratio problem is related to Erdős problem 123.
 
-The [Smooth Sums project](https://github.com/PavolKum/smooth-sums) includes an interactive graph and proofs through **7/6**. For 11,880,262,287 it gives the exact smallest ratio that permits a sum. The stronger claim that every larger integer works at 7/6 still requires two finite coverage assumptions.
+At **7/6**, the last gap moves to **11,880,262,287**. Lean now proves that every larger integer works. The [Smooth Sums project](https://github.com/PavolKum/smooth-sums) also gives the exact range of inclusive rational bounds that preserve every attainable total. The complete 7/6 count remains outside the proof.
 
-[4/3 preprint](https://doi.org/10.5281/zenodo.25615086) · [4/3 proof](smooth-sums/PROOF.md) · [Prior work](smooth-sums/PRIORITY.md) · [All Lean proofs and graph · ZIP](https://github.com/PavolKum/research-notes/releases/download/v1.2.0/smooth-sums-v1.0.0.zip) · [Claim index](https://github.com/PavolKum/smooth-sums/blob/v1.0.0/results.json)
+[4/3 preprint](https://doi.org/10.5281/zenodo.25615086) · [4/3 proof](smooth-sums/PROOF.md) · [Prior work](smooth-sums/PRIORITY.md) · [7/6 proof ZIP and checksum](https://github.com/PavolKum/research-notes/releases/tag/v1.3.0) · [Claim index](https://github.com/PavolKum/smooth-sums/blob/v1.1.0/results.json)
 
 ---
 
