@@ -1,6 +1,8 @@
 # Sums of distinct 5-smooth integers at ratio 4/3
 
-[Published 4/3 preprint](https://doi.org/10.5281/zenodo.25615086) · [Smooth Sums proof collection](https://github.com/PavolKum/smooth-sums/tree/v1.1.0) · [7/6 proof ZIP and checksum](https://github.com/PavolKum/research-notes/releases/tag/v1.3.0)
+In Smooth Sums, you add one or more distinct 5-smooth numbers, meaning 1 or any product of 2s, 3s and 5s. Choose a ratio r > 1 and require the largest term to be at most r times the smallest. Is there a last positive integer you can’t make, and if so, how fast does it grow as r approaches 1 from above?
+
+[Published 4/3 preprint](https://doi.org/10.5281/zenodo.25615086) · [Smooth Sums proof collection](https://github.com/PavolKum/smooth-sums/tree/v1.2.0) · [7/6 proof ZIP and checksum](https://github.com/PavolKum/research-notes/releases/tag/v1.3.0)
 
 **Every integer from 85,212 onward is a sum of distinct 5-smooth integers whose largest term is at most four thirds of the smallest.** Exactly **1,547** positive integers fail this condition. The last is **85,211**.
 
@@ -13,6 +15,8 @@ The very next integer works with two terms.
 [Paper (PDF)](four-thirds.pdf) · [LaTeX source](four-thirds.tex) · [Read the proof](PROOF.md) · [See the 1,547 exceptions](exceptions.txt) · [Check the Lean theorem](Result.lean) · [Review prior work](PRIORITY.md)
 
 ## Beyond 4/3
+
+At 6/5, allowing equality gives a last gap of 261,669,009. Forbidding equality moves it to 456,252,876. [Both theorems and their replay package](https://github.com/PavolKum/smooth-sums/releases/tag/v1.2.0) are in the dedicated project.
 
 The [5/4 theorem](https://github.com/PavolKum/smooth-sums/blob/v1.1.0/five-four/lean/Final54.lean) classifies all 72,206 positive exceptions and proves the largest is 4,820,631. The [7/6 theorem](https://github.com/PavolKum/smooth-sums/blob/v1.1.0/seven-six/ReplayResult.lean) proves 11,880,262,287 is the last gap under both conventions. Every larger total works. The full exception count at 7/6 is outside this proof.
 
